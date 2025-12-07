@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Реєстрація{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm border-0 rounded-4">
+      <div class="card-body p-4">
+
+        <h3 class="mb-1 fw-bold">create an account</h3>
+
+        <form method="POST" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-person"></i>
+              </span>
+              <input 
+                type="text"
+                name="{{ form.username.name }}"
+                value="{{ form.username.value|default:'' }}"
+                class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                placeholder="maksim123">
+              {% if form.username.errors %}
+                <div class="invalid-feedback">{{ form.username.errors|striptags }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-envelope"></i>
+              </span>
+              <input
+                type="email"
+                name="{{ form.email.name }}"
+                value="{{ form.email.value|default:'' }}"
+                class="form-control {% if form.email.errors %}is-invalid{% endif %}"
+                placeholder="you@example.com">
+              {% if form.email.errors %}
+                <div class="invalid-feedback">{{ form.email.errors|striptags }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input
+                id="id_password1"
+                type="password"
+                name="{{ form.password1.name }}"
+                class="form-control {% if form.password1.errors %}is-invalid{% endif %}"
+                placeholder="enter a password">
+              <button class="btn btn-outline-secondary" type="button" id="togglePass1">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+
+            {% if form.password1.errors %}
+              <div class="invalid-feedback d-block">{{ form.password1.errors|striptags }}</div>
+            {% endif %}
+
+            <div class="progress mt-2" style="height: 6px;">
+              <div id="pwdStrength" class="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Confirm Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+              <input
+                id="id_password2"
+                type="password"
+                name="{{ form.password2.name }}"
+                class="form-control {% if form.password2.errors %}is-invalid{% endif %}"
+                placeholder="Повторіть пароль">
+              <button class="btn btn-outline-secondary" type="button" id="togglePass2">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+
+            {% if form.password2.errors %}
+              <div class="invalid-feedback d-block">{{ form.password2.errors|striptags }}</div>
+            {% endif %}
+          </div>
+
+          <button class="btn btn-primary w-100 py-2 rounded-3" type="submit">
+            register
+          </button>
+
+          <p class="text-center small mt-3">
+            Already have an account? <a href="{% url 'login' %}">log in</a>
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

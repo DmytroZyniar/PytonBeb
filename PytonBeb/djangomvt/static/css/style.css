@@ -1,0 +1,5 @@
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+.card { border-radius: 12px; }
+.btn-primary { background: linear-gradient(90deg,#25208d,#2dceeb); border: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+.input-group-text { background: #f8fafc; border: 0; }
+.progress-bar { transition: width .3s ease; }
